@@ -50,9 +50,12 @@
     "m_concise"
   ],
   "started_at": "2026-11-27T16:29:04+00:00",
-  "finished_at": null,
+  "finished_at": "2026-11-29T04:24:34+00:00",
   "max_vram_mib": null,
-  "max_vram_mib_by_pipeline": {},
+  "max_vram_mib_by_pipeline": {
+    "m": null,
+    "m_concise": null
+  },
   "sessions": [
     {
       "started_at": "2026-11-27T16:29:04+00:00",
@@ -64,10 +67,21 @@
         "driver": null
       },
       "ollama_version": "0.40.18"
+    },
+    {
+      "started_at": "2026-11-29T04:08:59+00:00",
+      "finished_at": "2026-11-29T04:24:34+00:00",
+      "git_commit": "3d459060f348723553214e5d54efd0553b727f12",
+      "git_dirty": false,
+      "gpu": {
+        "name": null,
+        "driver": null
+      },
+      "ollama_version": "0.40.18"
     }
   ],
-  "git_commit": "5e0a451c31fa0a0128e77e21f0b7eb0701d27a9d",
-  "git_dirty": true,
+  "git_commit": "3d459060f348723553214e5d54efd0553b727f12",
+  "git_dirty": false,
   "gpu": {
     "name": null,
     "driver": null
