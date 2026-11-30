@@ -1,7 +1,7 @@
 # 진행 현황 (progress)
 
 > **기준 문서:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — 작업 단위·기한·선행 조건은 이 문서를 따른다. 여기서는 상태만 기록한다.
-> **전체 상태 기준:** 2026-11-30 (`main` @ `9605c11`). `main` 머지 이력(PR #1~#24, #27, #28)과 진행 중인 PR B-5 브랜치를 기준으로 전체 상태를 최신화했다.
+> **전체 상태 기준:** 2026-11-30 (`main` @ `1d49292`). `main` 머지 이력(PR #1~#24, #27, #28, #29)과 PR B-5(`HyunSeong`)를 기준으로 전체 상태를 최신화했다.
 
 ## 갱신 규칙
 
@@ -16,17 +16,15 @@
 |---|---|---|
 | 1주차 | 11/11 ~ 11/17 | 완료. 동결·설정·토크나이저·BM25·계산기·압축·예산·루프 끊기·채점기 머지 |
 | 2주차 | 11/18 ~ 11/24 | 완료. A-3(#14)·A-4(#18)·B-3(#13)·B-4(#21)·C-3(#20)·C-4(#23)·D-2(#15)·D-3(#22) 머지 |
-| 3주차 | 11/25 ~ 11/27 | 진행 중. A-5a·A-5b(#24, M v2 동결)·C-4 후속(#27)·C-5(#28, 기각) 머지 완료. B-5 노트북 작성·검증(`HyunSeong`, dev 리허설 `r9` 진행). D-3·D-4·D-5 PR #29 리뷰 중 |
+| 3주차 | 11/25 ~ 11/27 | 완료. A-5a·A-5b(#24, M v2 동결)·C-4 후속(#27)·C-5(#28, 기각)·D-3·D-4·D-5(#29) 머지 완료. B-5 노트북·dev 리허설(`r9`) 완료(`HyunSeong`) |
 | 측정 | 11/28 ~ 12/03 | 미착수 |
 | 마무리 | 12/04 | 미착수 |
 
-테스트: 전체 408개 통과 (2026-11-27, Colab `verify.ipynb` · `pytest -q tests`, `HyunSeong` @ `11a151d`)
+테스트: 전체 408개 통과 (2026-11-27, Colab `verify.ipynb` · `pytest -q tests`, `HyunSeong` @ `11a151d`; 이후 PR #29 테스트 4개 모듈 추가)
 
 ## 지금 막혀 있는 것
 
-| 항목 | 기한 | 막고 있는 작업 | 담당 |
-|---|---|---|---|
-| B-4 실행의 최종 응답 원문·도구 요청 이력 (및 새 로그 `3acd6fb` 재집계) | 11/23 (지남) | D-3 형식 오류율·반복 루프 비율 확정 | B·D (표준 `PipelineResult` 로그 외 추가 기록 필요 시 별도 추출) |
+현재 없음 (PR #29에서 D-3 별도 재측정·D-4·D-5 머지 완료, PR B-5에서 Colab `dev` 리허설 및 이어 돌기 검증 완료).
 
 TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6과 [EVALUATION.md](EVALUATION.md) §3에 반영됐다.
 
@@ -69,7 +67,7 @@ TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6
 | PR B-2b BM25 검색·계산기 | 11/16 | ✅ | `src/tools/{bm25_search,calculator,__init__}.py`, `tests/test_tools.py` (PR #9) |
 | PR B-3 P0·P0-raw·P1 | 11/18 | ✅ | `src/baselines/{prompts,p0,p1_react,__init__}.py`, `tests/test_baselines.py` (PR #13) |
 | 실험 B-4 `k` 확정·P1 dev 로그 | 11/20 | ✅ | [기록](experiments/2026-11-21-b-retrieval-k.md), `scripts/measure_retrieval_k.py`, `configs/default.yaml` (`k=5, m=7`), `results/runs/dev/r1/p1.jsonl` (`3acd6fb`) |
-| PR B-5 Colab 노트북 (A에서 이관) | 11/26 | 🔄 | `HyunSeong` 브랜치 진행 중: `notebooks/run_all.ipynb`·`notebooks/verify.ipynb` 작성 및 `--verify 3` 검증 통과, dev 리허설(`r9`) 진행 중 |
+| PR B-5 Colab 노트북 (A에서 이관) | 11/26 | ✅ | `notebooks/run_all.ipynb`·`notebooks/verify.ipynb`, [dev 리허설 기록](experiments/2026-11-30-b-dev-rehearsal.md), `results/runs/dev/r9/`. `--verify 3`(408 passed, 차이 0건) + 4개 파이프라인 `dev/r9` 완주(약 22.5분, 세션 중단 후 이어 돌기 실증) |
 
 ### C · 조환호
 
@@ -87,9 +85,9 @@ TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6
 |---|---|---|---|
 | PR D-1 출력 상한·예산·루프 끊기 | 11/17 | ✅ | `src/meba/{budget,loop_breaker}.py`, `tests/test_budget.py`·`tests/test_loop_breaker.py` (PR #10) |
 | PR D-2 결과표·McNemar | 11/20 | ✅ | `src/eval/{tables,stats}.py`, `scripts/build_tables.py` (PR #15 머지, `f0114a6`; 이슈 #17 2건 후속 확인) |
-| 분석 D-3 P1 로그 분석 | 11/23 | 🔄 | [B-4 개발 로그 60문항 분석](experiments/2026-11-23-d-p1-log-audit.md) (PR #22 머지). 기록 출력 비중 4.782%. 새 로그(`3acd6fb`, 21/60) 재집계 및 원문·도구 인자 추가 수집 여부 B·D 확인 중 |
-| 실험 D-4 `cap.judge` 민감도 | 11/27 | ⬜ | 선행 `PR A-5b` ✅ 완료 (PR #24) — 착수 가능 |
-| PR D-5 조건부 `concise` | 11/27 | ⬜ | 선행 `PR A-5a`·`A-5b` ✅ 완료 (PR #24, `ConditionalHooks.concise` 자리 확보) — 착수 가능 |
+| 분석 D-3 P1 로그 분석 | 11/23 | ✅ | [B-4 개발 로그 60문항 분석](experiments/2026-11-23-d-p1-log-audit.md) (PR #22·#29 머지). 11/28 별도 재측정(`results/audits/p1_d3/r1/`, `scripts/audit_p1_dev.py`)으로 출력 비중 4.650%·최종 형식 오류 19/57(33.3%)·반복 도구 요청 9/57(15.8%) 확정 |
+| 실험 D-4 `cap.judge` 민감도 | 11/27 | ✅ | [기록](experiments/2026-11-27-d-cap-sensitivity.md) (PR #29 머지, `results/runs/dev/r20~r22/`). 96/160/256 비교: 정답 31/60 동일, 160·256 잘림 0건(96은 4건), 160 권장 후보(`configs/default.yaml`은 256 유지) |
+| PR D-5 조건부 `concise` | 11/27 | ✅ | **채택 기각, 기본 M 유지** ([기록](experiments/2026-11-27-d-concise.md), PR #29 머지, `results/runs/dev/r23/`). 출력 토큰 18.75% 감소했으나 SQuAD 순정답 −1(9→8) 및 수학 중간 계산 누락으로 기각. `src/meba/conditional/concise.py`, `m_concise` 선택 파이프라인으로 보존 |
 
 ## 본 측정 및 마무리
 
