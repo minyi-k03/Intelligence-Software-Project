@@ -1,7 +1,7 @@
 # 진행 현황 (progress)
 
 > **기준 문서:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — 작업 단위·기한·선행 조건은 이 문서를 따른다. 여기서는 상태만 기록한다.
-> **전체 상태 기준:** 2026-11-27 (`main` @ `5bfd99d`). `main` 머지 이력(PR #1~#24, #27)과 진행 중인 PR B-5 브랜치를 기준으로 전체 상태를 최신화했다.
+> **전체 상태 기준:** 2026-11-30 (`main` @ `9605c11`). `main` 머지 이력(PR #1~#24, #27, #28)과 진행 중인 PR B-5 브랜치를 기준으로 전체 상태를 최신화했다.
 
 ## 갱신 규칙
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | 1주차 | 11/11 ~ 11/17 | 완료. 동결·설정·토크나이저·BM25·계산기·압축·예산·루프 끊기·채점기 머지 |
 | 2주차 | 11/18 ~ 11/24 | 완료. A-3(#14)·A-4(#18)·B-3(#13)·B-4(#21)·C-3(#20)·C-4(#23)·D-2(#15)·D-3(#22) 머지 |
-| 3주차 | 11/25 ~ 11/27 | 진행 중. A-5a·A-5b(#24, M v2 동결) 및 C-4 후속(#27) 머지 완료. B-5 노트북 작성·검증(`HyunSeong`, dev 리허설 진행). C-5·D-4·D-5 착수 가능 |
+| 3주차 | 11/25 ~ 11/27 | 진행 중. A-5a·A-5b(#24, M v2 동결)·C-4 후속(#27)·C-5(#28, 기각) 머지 완료. B-5 노트북 작성·검증(`HyunSeong`, dev 리허설 `r9` 진행). D-3·D-4·D-5 PR #29 리뷰 중 |
 | 측정 | 11/28 ~ 12/03 | 미착수 |
 | 마무리 | 12/04 | 미착수 |
 
@@ -69,7 +69,7 @@ TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6
 | PR B-2b BM25 검색·계산기 | 11/16 | ✅ | `src/tools/{bm25_search,calculator,__init__}.py`, `tests/test_tools.py` (PR #9) |
 | PR B-3 P0·P0-raw·P1 | 11/18 | ✅ | `src/baselines/{prompts,p0,p1_react,__init__}.py`, `tests/test_baselines.py` (PR #13) |
 | 실험 B-4 `k` 확정·P1 dev 로그 | 11/20 | ✅ | [기록](experiments/2026-11-21-b-retrieval-k.md), `scripts/measure_retrieval_k.py`, `configs/default.yaml` (`k=5, m=7`), `results/runs/dev/r1/p1.jsonl` (`3acd6fb`) |
-| PR B-5 Colab 노트북 (A에서 이관) | 11/26 | 🔄 | `HyunSeong` 브랜치 진행 중: `notebooks/run_all.ipynb`·`notebooks/verify.ipynb` 작성 및 `--verify 3` 검증 통과, dev 리허설(`r8`) 진행 중 |
+| PR B-5 Colab 노트북 (A에서 이관) | 11/26 | 🔄 | `HyunSeong` 브랜치 진행 중: `notebooks/run_all.ipynb`·`notebooks/verify.ipynb` 작성 및 `--verify 3` 검증 통과, dev 리허설(`r9`) 진행 중 |
 
 ### C · 조환호
 
@@ -79,7 +79,7 @@ TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6
 | 실험 C-2 `k`×`m` 측정 | 11/19 | ✅ | [기록](experiments/2026-11-15-c-compress-m.md), `scripts/measure_compress_m.py`. 권장 m: k=3 → 6, k=5 → 7, k=8 → 10 |
 | PR C-3 근거 판정·재검색 | 11/23 | ✅ | `src/meba/judge.py`, `src/meba/requery.py`, `tests/test_judge.py`, `tests/test_requery.py`. 가짜 모델로 검증, 실제 Ollama 확인은 통합(A-5b)·C-4에서 |
 | 실험 C-4 JSON vs 태그 | 11/25 | ✅ | [기록](experiments/2026-11-23-c-judge-format.md), `scripts/compare_judge_format.py`. JSON 유지 (잘림·파싱 실패 모두 0%, 정확도 30% 동일). 후속 판정 프롬프트 수정안 시험 후 기각·v2 유지([기록](experiments/2026-11-24-c-judge-prompt.md), PR #27 머지) |
-| PR C-5 조건부 `ledger`·`dynamic_m` | 11/27 | ⬜ | 선행 `PR A-5a`·`A-5b` ✅ 완료 (PR #24) — 착수 가능 |
+| PR C-5 조건부 `ledger`·`dynamic_m` | 11/27 | ✅ | **둘 다 기각, M은 동결 v2 그대로.** dev `r8`(같은 세션, `m`·`m_ledger`·`m_dynamic_m`). `ledger`: 정답 31 → 29, HotpotQA 5 → 4·SQuAD 답 있음 5 → 2로 공통 조건 위반, HotpotQA 호출 ×1.44(첫 판정 RETRIEVE 6 → 25, 재검색 뒤 기권 증가). `dynamic_m`: 정오 60/60 동일, 입력 토큰 ×0.953으로 기준 ×0.9 미달. 코드는 기본 꺼짐으로 남김: `src/meba/conditional/`, `judge.py`의 `ledger` 옵션(끄면 v2와 같음), `graph.py` 한 줄(A 모듈), `run_eval.py` 등록(A 모듈). [기록](experiments/2026-11-26-c-conditional.md) |
 
 ### D · 심동섭
 
