@@ -118,7 +118,9 @@ M의 판정 결정(라운드당, 검색 경로 80문항): 바로 `ANSWER` 54, �
 
 ```bash
 python -m scripts.summarize_main
-``` `results/tables/`는 절제 측정이 끝난 뒤 `build_tables`를 한 번 돌려서 만들고, 그 표의 `main`·`mcnemar` 수치가 이 기록과 같은지 확인한다.
+```
+
+`results/tables/`는 절제 측정이 끝난 뒤 `build_tables`를 한 번 돌려서 만들고, 그 표의 `main`·`mcnemar` 수치가 이 기록과 같은지 확인한다.
 
 ## 8. 결론과 후속 작업
 
