@@ -1,7 +1,7 @@
 # 진행 현황 (progress)
 
 > **기준 문서:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — 작업 단위·기한·선행 조건은 이 문서를 따른다. 여기서는 상태만 기록한다.
-> **전체 상태 기준:** 2026-11-30 (`main` @ `1d49292`). `main` 머지 이력(PR #1~#24, #27, #28, #29)과 PR B-5(`HyunSeong`)를 기준으로 전체 상태를 최신화했다.
+> **전체 상태 기준:** 2026-12-03 (`main` @ `eeaa83a`). `main` 머지 이력(PR #1~#24, #27~#30)을 기준으로 전체 상태를 최신화했다.
 
 ## 갱신 규칙
 
@@ -16,15 +16,17 @@
 |---|---|---|
 | 1주차 | 11/11 ~ 11/17 | 완료. 동결·설정·토크나이저·BM25·계산기·압축·예산·루프 끊기·채점기 머지 |
 | 2주차 | 11/18 ~ 11/24 | 완료. A-3(#14)·A-4(#18)·B-3(#13)·B-4(#21)·C-3(#20)·C-4(#23)·D-2(#15)·D-3(#22) 머지 |
-| 3주차 | 11/25 ~ 11/27 | 완료. A-5a·A-5b(#24, M v2 동결)·C-4 후속(#27)·C-5(#28, 기각)·D-3·D-4·D-5(#29) 머지 완료. B-5 노트북·dev 리허설(`r9`) 완료(`HyunSeong`) |
-| 측정 | 11/28 ~ 12/03 | 미착수 |
+| 3주차 | 11/25 ~ 11/27 | 완료. A-5a·A-5b(#24, M v2 동결)·C-4 후속(#27)·C-5(#28, 기각)·D-3·D-4·D-5(#29) 머지 완료. B-5 노트북·dev 리허설(`r9`) 완료(PR #30 머지) |
+| 측정 | 11/28 ~ 12/03 | 본 비교 3라운드 완료(12/02, `eeaa83a`). 절제 1라운드 미착수 |
 | 마무리 | 12/04 | 미착수 |
 
 테스트: 전체 408개 통과 (2026-11-27, Colab `verify.ipynb` · `pytest -q tests`, `HyunSeong` @ `11a151d`; 이후 PR #29 테스트 4개 모듈 추가)
 
 ## 지금 막혀 있는 것
 
-현재 없음 (PR #29에서 D-3 별도 재측정·D-4·D-5 머지 완료, PR B-5에서 Colab `dev` 리허설 및 이어 돌기 검증 완료).
+- **결과표(`results/tables/`)는 절제 측정 뒤에 만든다.** `scripts/build_tables`가 절제 로그(`results/runs/ablation/r1/m_minus_*.jsonl`)가 없으면 멈추도록 되어 있다. 본 비교 수치는 같은 집계 함수로 계산해 [본 비교 기록](experiments/2026-12-03-a-main-comparison.md)에 적어 뒀다.
+
+본 비교 측정(3라운드)은 12/02에 끝났다(`main` @ `eeaa83a`).
 
 TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6과 [EVALUATION.md](EVALUATION.md) §3에 반영됐다.
 
@@ -67,7 +69,7 @@ TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6
 | PR B-2b BM25 검색·계산기 | 11/16 | ✅ | `src/tools/{bm25_search,calculator,__init__}.py`, `tests/test_tools.py` (PR #9) |
 | PR B-3 P0·P0-raw·P1 | 11/18 | ✅ | `src/baselines/{prompts,p0,p1_react,__init__}.py`, `tests/test_baselines.py` (PR #13) |
 | 실험 B-4 `k` 확정·P1 dev 로그 | 11/20 | ✅ | [기록](experiments/2026-11-21-b-retrieval-k.md), `scripts/measure_retrieval_k.py`, `configs/default.yaml` (`k=5, m=7`), `results/runs/dev/r1/p1.jsonl` (`3acd6fb`) |
-| PR B-5 Colab 노트북 (A에서 이관) | 11/26 | ✅ | `notebooks/run_all.ipynb`·`notebooks/verify.ipynb`, [dev 리허설 기록](experiments/2026-11-30-b-dev-rehearsal.md), `results/runs/dev/r9/`. `--verify 3`(408 passed, 차이 0건) + 4개 파이프라인 `dev/r9` 완주(약 22.5분, 세션 중단 후 이어 돌기 실증) |
+| PR B-5 Colab 노트북 (A에서 이관) | 11/26 | ✅ | PR #30 머지(`eeaa83a`). `notebooks/run_all.ipynb`·`notebooks/verify.ipynb`, [dev 리허설 기록](experiments/2026-11-30-b-dev-rehearsal.md), `results/runs/dev/r9/`. `--verify 3`(408 passed, 차이 0건) + 4개 파이프라인 `dev/r9` 완주(약 22.5분, 세션 중단 후 이어 돌기 실증) |
 
 ### C · 조환호
 
@@ -91,15 +93,15 @@ TBD #4·#5는 팀 3인 동의로 확정되어 [INTERFACES.md](INTERFACES.md) §6
 
 ## 본 측정 및 마무리
 
-| 단계 | 기간 | 상태 |
-|---|---|---|
-| M 구성 동결 | 11/27 | ⬜ |
-| 본 비교 측정 (3라운드) | 11/28 ~ 11/30 | ⬜ |
-| 절제 측정 (1라운드) | 12/01 ~ 12/02 | ⬜ |
-| 결과표·통계 | 12/03 | ⬜ |
-| 보고서·발표 자료 | 11/28 ~ 12/04 | ⬜ |
-| 버퍼 | 12/05 ~ 12/07 | ⬜ |
-| 발표 | 12/08 | ⬜ |
+| 단계 | 기간 | 담당 | 상태 | 근거 · 비고 |
+|---|---|---|---|---|
+| M 구성 동결 | 11/27 | 전원 | ✅ | 판정 지시문 v2 동결(PR #24), 조건부 부품 `ledger`·`dynamic_m`·`concise` 모두 기각(PR #28·#29), `cap.judge=256` 유지(D-4, 160은 후보로만 기록). 동결을 선언한 단일 커밋은 없어 팀 확인 필요. 본 비교가 `main` @ `eeaa83a`로 실행됐으므로 이 커밋을 M 동결 기준 SHA로 제안 |
+| 본 비교 측정 (3라운드) | 11/28 ~ 11/30 | A 주도 · B | ✅ | **기준 SHA `main` @ `eeaa83a`** (3라운드 모두 `git_dirty=false`, 설정·모델·동결 해시 동일). 12/02 Colab T4 실행. 로그 `results/runs/main/r{1,2,3}/`(`4f65035`·`a94bffd`·`58ea924`, PR #31). [기록](experiments/2026-12-03-a-main-comparison.md). 3라운드의 문항별 답이 120/120 같다. 정확도 M 80 · P1 61 · P0-raw 31 · P0 22 (/120). M 대 P1 McNemar p = 0.0009(M만 정답 25, P1만 정답 6). 호출 M 1.84 · P1 1.97(×0.93, 충족). **시간 M 4.74s · P1 2.87s(×1.65)로 "시간 ≤ P1" 목표 미달.** 원인은 GSM8K 수학 경로(출력 토큰 ×3.2, 시간 ×2.82)이고 검색 문항은 ×1.08이다. P1은 `gsm8k-0033`에서 Ollama 반복 중단 오류가 3라운드 모두 재현됐다(오답 처리). 최대 VRAM 5,065 MiB |
+| 절제 측정 (1라운드) | 12/01 ~ 12/02 | A 주도 · C · D | ⬜ | 로그는 `results/runs/ablation/r1/`. 본 측정이 11/30에 끝나지 않으면 핵심 6개 변형으로 축소(IMPLEMENTATION_PLAN §6) |
+| 결과표·통계 | 12/03 | D | ⬜ | `scripts/build_tables.py`(D-2 머지 완료) → `results/tables/`. 이슈 #17(VRAM 키 이름·워밍업 문항 처리)을 표 생성 전에 확인 |
+| 보고서·발표 자료 | 11/28 ~ 12/04 | 전원 | ⬜ | `docs/reports/`에 목차 초안(`README.md`)만 있음. 절별 담당자 미정 |
+| 버퍼 | 12/05 ~ 12/07 | 전원 | ⬜ | |
+| 발표 | 12/08 | 전원 | ⬜ | |
 
 ## 알려진 임시값
 
