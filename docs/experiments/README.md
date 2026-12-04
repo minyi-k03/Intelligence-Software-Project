@@ -29,3 +29,4 @@
 | 측정 | 담당 | 날짜 | 기록 |
 |---|---|---|---|
 | 본 비교 3라운드 (`main/r1~r3`, `eeaa83a`) | A | 12/02 | [2026-12-03-a-main-comparison.md](2026-12-03-a-main-comparison.md) |
+| 절제 1라운드 (`ablation/r1`, `eeaa83a`) | A | 12/02 | [2026-12-03-a-ablation-r1.md](2026-12-03-a-ablation-r1.md) |
