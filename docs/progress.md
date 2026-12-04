@@ -20,7 +20,7 @@
 | 측정 | 11/28 ~ 12/03 | 완료. 본 비교 3라운드(PR #31)·절제 1라운드(PR #32)·결과표 `results/tables/` 머지 (측정은 12/02, `eeaa83a`) |
 | 마무리 | 12/04 | 진행 전. 보고서 목차 초안(`docs/reports/README.md`)만 있음 |
 
-테스트: 전체 408개 통과 (2026-11-27, Colab `verify.ipynb` · `pytest -q tests`, `HyunSeong` @ `11a151d`; 이후 PR #29 테스트 4개 모듈 추가)
+테스트: 전체 454개 통과 (2026-12-04, `pytest -q tests`, `YongMin` @ `260e741`, PR #33 리뷰·로컬 재실행으로 확인). 이전 기록은 408개(2026-11-27, Colab `verify.ipynb`, `HyunSeong` @ `11a151d`)
 
 ## 지금 막혀 있는 것
 
