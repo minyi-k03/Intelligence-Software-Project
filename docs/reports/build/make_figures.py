@@ -3,6 +3,8 @@
 - 수치는 results/tables/*.csv 와 results/runs/**/*.jsonl 에서 직접 읽는다 (손으로 옮겨 적지 않는다).
 - 출력: docs/reports/figures/fig{1..6}_*.png (200 dpi)
 - 실행(레포 루트에서): python docs/reports/build/make_figures.py
+- 필요한 패키지: matplotlib (requirements.txt 에는 없다. 그림을 다시 만들 때만
+  `pip install matplotlib` 로 따로 설치한다)
 
 색 규칙: 파이프라인마다 색을 고정한다. M 파랑, P1 주황, P0/P0-raw 회색 (기준선은 중립색).
 같은 이름이 여러 그림에 나와도 색이 바뀌지 않는다.
